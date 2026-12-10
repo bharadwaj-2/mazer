@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-11",
+  "counter": "Bhanugudi",
+  "city": "Kakinada",
+  "services": [
+    {
+      "id": "wash",
+      "name": "Wash & fold",
+      "rate": 65
+    },
+    {
+      "id": "dry",
+      "name": "Dry cleaning",
+      "rate": 180
+    },
+    {
+      "id": "press",
+      "name": "Steam press",
+      "rate": 35
+    }
+  ],
+  "bookings": [
+    {
+      "id": "SL-1041",
+      "customer": "Asha Rao",
+      "service": "wash",
+      "items": 1,
+      "bookedOn": "2026-11-28",
+      "pickupOn": "2026-11-29",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1042",
+      "customer": "Arun Iyer",
+      "service": "wash",
+      "items": 5,
+      "bookedOn": "2026-11-28",
+      "pickupOn": "2026-11-30",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1043",
+      "customer": "Neha Jain",
+      "service": "wash",
+      "items": 3,
+      "bookedOn": "2026-11-28",
+      "pickupOn": "2026-12-01",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1044",
+      "customer": "Sara Joseph",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-11-29",
+      "pickupOn": "2026-11-30",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1045",
+      "customer": "Ananya Roy",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-11-29",
+      "pickupOn": "2026-12-01",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1046",
+      "customer": "Rohan Sethi",
+      "service": "dry",
+      "items": 6,
+      "bookedOn": "2026-11-29",
+      "pickupOn": "2026-12-02",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1047",
+      "customer": "Pranav Rao",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-11-29",
+      "pickupOn": "2026-11-30",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1048",
+      "customer": "Asha Rao",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-11-29",
+      "pickupOn": "2026-12-01",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1049",
+      "customer": "Nisha Paul",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-11-30",
+      "pickupOn": "2026-12-01",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1050",
+      "customer": "Riya Gupta",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-11-30",
+      "pickupOn": "2026-12-02",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1051",
+      "customer": "Sara Joseph",
+      "service": "dry",
+      "items": 3,
+      "bookedOn": "2026-11-30",
+      "pickupOn": "2026-12-03",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1052",
+      "customer": "Ananya Roy",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-11-30",
+      "pickupOn": "2026-12-01",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1053",
+      "customer": "Tara Menon",
+      "service": "wash",
+      "items": 1,
+      "bookedOn": "2026-12-01",
+      "pickupOn": "2026-12-02",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1054",
+      "customer": "Sana Ali",
+      "service": "wash",
+      "items": 5,
+      "bookedOn": "2026-12-01",
+      "pickupOn": "2026-12-03",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1055",
+      "customer": "Ravi Kumar",
+      "service": "wash",
+      "items": 3,
+      "bookedOn": "2026-12-01",
+      "pickupOn": "2026-12-04",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1056",
+      "customer": "Nisha Paul",
+      "service": "wash",
+      "items": 1,
+      "bookedOn": "2026-12-01",
+      "pickupOn": "2026-12-02",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1057",
+      "customer": "Riya Gupta",
+      "service": "wash",
+      "items": 5,
+      "bookedOn": "2026-12-01",
+      "pickupOn": "2026-12-03",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1058",
+      "customer": "Sara Joseph",
+      "service": "wash",
+      "items": 3,
+      "bookedOn": "2026-12-01",
+      "pickupOn": "2026-12-04",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1059",
+      "customer": "Ishaan Das",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-02",
+      "pickupOn": "2026-12-03",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1060",
+      "customer": "Tara Menon",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-02",
+      "pickupOn": "2026-12-04",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1061",
+      "customer": "Sana Ali",
+      "service": "dry",
+      "items": 3,
+      "bookedOn": "2026-12-02",
+      "pickupOn": "2026-12-05",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1062",
+      "customer": "Meera Shah",
+      "service": "press",
+      "items": 4,
+      "bookedOn": "2026-12-03",
+      "pickupOn": "2026-12-04",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1063",
+      "customer": "Kiran Bose",
+      "service": "press",
+      "items": 2,
+      "bookedOn": "2026-12-03",
+      "pickupOn": "2026-12-05",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1064",
+      "customer": "Varun Sen",
+      "service": "press",
+      "items": 6,
+      "bookedOn": "2026-12-03",
+      "pickupOn": "2026-12-06",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1065",
+      "customer": "Avni Shah",
+      "service": "press",
+      "items": 4,
+      "bookedOn": "2026-12-03",
+      "pickupOn": "2026-12-04",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1066",
+      "customer": "Ishaan Das",
+      "service": "press",
+      "items": 2,
+      "bookedOn": "2026-12-03",
+      "pickupOn": "2026-12-05",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1067",
+      "customer": "Anil Naidu",
+      "service": "press",
+      "items": 1,
+      "bookedOn": "2026-12-04",
+      "pickupOn": "2026-12-05",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1068",
+      "customer": "Latha Devi",
+      "service": "press",
+      "items": 5,
+      "bookedOn": "2026-12-04",
+      "pickupOn": "2026-12-06",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1069",
+      "customer": "Meera Shah",
+      "service": "press",
+      "items": 3,
+      "bookedOn": "2026-12-04",
+      "pickupOn": "2026-12-07",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1070",
+      "customer": "Kiran Bose",
+      "service": "press",
+      "items": 1,
+      "bookedOn": "2026-12-04",
+      "pickupOn": "2026-12-05",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1071",
+      "customer": "Maya Thomas",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-05",
+      "pickupOn": "2026-12-06",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1072",
+      "customer": "Vikram Rao",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-05",
+      "pickupOn": "2026-12-07",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1073",
+      "customer": "Keerthi Reddy",
+      "service": "dry",
+      "items": 3,
+      "bookedOn": "2026-12-05",
+      "pickupOn": "2026-12-08",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1074",
+      "customer": "Anil Naidu",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-05",
+      "pickupOn": "2026-12-06",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1075",
+      "customer": "Latha Devi",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-05",
+      "pickupOn": "2026-12-07",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1076",
+      "customer": "Dev Patel",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-07",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1077",
+      "customer": "Sneha Nair",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-08",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1078",
+      "customer": "Maya Thomas",
+      "service": "dry",
+      "items": 6,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-09",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1079",
+      "customer": "Vikram Rao",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-07",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1080",
+      "customer": "Keerthi Reddy",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-08",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1081",
+      "customer": "Anil Naidu",
+      "service": "dry",
+      "items": 6,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-09",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1082",
+      "customer": "Latha Devi",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-12-06",
+      "pickupOn": "2026-12-07",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1083",
+      "customer": "Dev Patel",
+      "service": "wash",
+      "items": 1,
+      "bookedOn": "2026-12-07",
+      "pickupOn": "2026-12-08",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1084",
+      "customer": "Sneha Nair",
+      "service": "wash",
+      "items": 5,
+      "bookedOn": "2026-12-07",
+      "pickupOn": "2026-12-09",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1085",
+      "customer": "Maya Thomas",
+      "service": "wash",
+      "items": 3,
+      "bookedOn": "2026-12-07",
+      "pickupOn": "2026-12-10",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1086",
+      "customer": "Vikram Rao",
+      "service": "wash",
+      "items": 1,
+      "bookedOn": "2026-12-07",
+      "pickupOn": "2026-12-08",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1087",
+      "customer": "Keerthi Reddy",
+      "service": "wash",
+      "items": 5,
+      "bookedOn": "2026-12-07",
+      "pickupOn": "2026-12-09",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1088",
+      "customer": "Anil Naidu",
+      "service": "wash",
+      "items": 3,
+      "bookedOn": "2026-12-07",
+      "pickupOn": "2026-12-10",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1089",
+      "customer": "Nikhil Roy",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-09",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1090",
+      "customer": "Dev Patel",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-10",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1091",
+      "customer": "Sneha Nair",
+      "service": "dry",
+      "items": 3,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-11",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1092",
+      "customer": "Maya Thomas",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-09",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1093",
+      "customer": "Vikram Rao",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-10",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1094",
+      "customer": "Keerthi Reddy",
+      "service": "dry",
+      "items": 3,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-11",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1095",
+      "customer": "Anil Naidu",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-09",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1096",
+      "customer": "Latha Devi",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-08",
+      "pickupOn": "2026-12-10",
+      "status": "collected",
+      "notes": ""
+    },
+    {
+      "id": "SL-1097",
+      "customer": "Dev Patel",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-09",
+      "pickupOn": "2026-12-10",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1098",
+      "customer": "Sneha Nair",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-09",
+      "pickupOn": "2026-12-11",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1099",
+      "customer": "Maya Thomas",
+      "service": "dry",
+      "items": 3,
+      "bookedOn": "2026-12-09",
+      "pickupOn": "2026-12-12",
+      "status": "collected",
+      "notes": "Keep the pieces together for collection."
+    },
+    {
+      "id": "SL-1100",
+      "customer": "Vikram Rao",
+      "service": "dry",
+      "items": 1,
+      "bookedOn": "2026-12-09",
+      "pickupOn": "2026-12-10",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1101",
+      "customer": "Keerthi Reddy",
+      "service": "dry",
+      "items": 5,
+      "bookedOn": "2026-12-09",
+      "pickupOn": "2026-12-11",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1102",
+      "customer": "Neha Jain",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-11",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1103",
+      "customer": "Nikhil Roy",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-12",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1104",
+      "customer": "Dev Patel",
+      "service": "dry",
+      "items": 6,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-13",
+      "status": "received",
+      "notes": "Keep the pieces together for collection."
+    },
+    {
+      "id": "SL-1105",
+      "customer": "Sneha Nair",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-11",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1106",
+      "customer": "Maya Thomas",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-12",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1107",
+      "customer": "Vikram Rao",
+      "service": "dry",
+      "items": 6,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-13",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1108",
+      "customer": "Keerthi Reddy",
+      "service": "dry",
+      "items": 4,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-11",
+      "status": "received",
+      "notes": ""
+    },
+    {
+      "id": "SL-1109",
+      "customer": "Anil Naidu",
+      "service": "dry",
+      "items": 2,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-12",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "SL-1110",
+      "customer": "Latha Devi",
+      "service": "dry",
+      "items": 6,
+      "bookedOn": "2026-12-10",
+      "pickupOn": "2026-12-13",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1111",
+      "customer": "Dev Patel",
+      "service": "press",
+      "items": 1,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-12",
+      "status": "received",
+      "notes": ""
+    },
+    {
+      "id": "SL-1112",
+      "customer": "Sneha Nair",
+      "service": "press",
+      "items": 5,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-13",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1113",
+      "customer": "Maya Thomas",
+      "service": "press",
+      "items": 3,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-14",
+      "status": "ready",
+      "notes": "Keep the pieces together for collection."
+    },
+    {
+      "id": "SL-1114",
+      "customer": "Vikram Rao",
+      "service": "press",
+      "items": 1,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-12",
+      "status": "received",
+      "notes": ""
+    },
+    {
+      "id": "SL-1115",
+      "customer": "Keerthi Reddy",
+      "service": "press",
+      "items": 5,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-13",
+      "status": "processing",
+      "notes": ""
+    },
+    {
+      "id": "SL-1116",
+      "customer": "Anil Naidu",
+      "service": "press",
+      "items": 3,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-14",
+      "status": "received",
+      "notes": ""
+    },
+    {
+      "id": "SL-1117",
+      "customer": "Latha Devi",
+      "service": "press",
+      "items": 1,
+      "bookedOn": "2026-12-11",
+      "pickupOn": "2026-12-12",
+      "status": "received",
+      "notes": ""
+    }
+  ]
+}
