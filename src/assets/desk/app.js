@@ -259,9 +259,12 @@ async function load() {
     const data = validateFeed(await response.json());
     detailModal = bootstrap.Modal.getOrCreateInstance($('detail-modal'));
     newModal = bootstrap.Modal.getOrCreateInstance($('new-modal'));
-    feed = data; storePrefix = 'selvedge:v1:' + feed.counter + ':' + feed.snapshotDate + ':';
+    feed = data;
+    // Keep saved tickets accessible when the counter's display name changes.
+    storePrefix = 'selvedge:v1:' + (feed.storageId || feed.counter) + ':' + feed.snapshotDate + ':';
     records = readRecords();
-    $('counter').textContent = feed.counter + ' counter'; $('city').textContent = feed.city;
+    $('counter').textContent = feed.counter + ' counter';
+    $('city').textContent = [feed.city, feed.state].filter(Boolean).join(', ');
     $('desk-date').textContent = dateLabel(feed.snapshotDate, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
     $('status-filter').replaceChildren(new Option('All statuses', ''), ...Object.entries(statuses).map(([key, name]) => new Option(name, key)));
     $('service').replaceChildren(...feed.services.map(s => new Option(s.name, s.id)));

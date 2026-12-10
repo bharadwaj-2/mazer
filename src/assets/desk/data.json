@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "snapshotDate": "2026-12-11",
-  "counter": "Bhanugudi",
-  "city": "Kakinada",
+  "counter": "Raichur",
+  "city": "Raichur",
+  "state": "Karnataka",
+  "storageId": "Bhanugudi",
   "services": [
     {
       "id": "wash",
