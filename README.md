@@ -1,6 +1,6 @@
 # Selvedge · Garment booking desk
 
-A customized Mazer dashboard for a fictional laundry counter in Bhanugudi, Kakinada. Staff can receive garments, see what is in care, and confirm collection from one booking ticket.
+A customized Mazer dashboard for a fictional laundry counter in Raichur, Karnataka. Staff can receive garments, see what is in care, and confirm collection from one booking ticket.
 
 ![Selvedge overview with daily intake, booked value, a seven-day chart and the pickup queue](docs/overview.webp)
 
