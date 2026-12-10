@@ -1,136 +1,54 @@
-<h1 align="center">Mazer Dashboard</h1>
+# Selvedge · Garment booking desk
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A customized Mazer dashboard for a fictional laundry counter in Bhanugudi, Kakinada. Staff can receive garments, see what is in care, and confirm collection from one booking ticket.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+![Selvedge overview with daily intake, booked value, a seven-day chart and the pickup queue](docs/overview.webp)
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+## Run the desk
 
-</div>
+Use Node.js 18 or newer with npm. The assessment includes its runtime assets, so it can run offline after cloning. From a terminal:
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
-
-
-## Installation
-
-### Using a ready-made built (recommended)
-
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
-
-### Building yourself
-
-1. Clone the repository 
 ```sh
-git clone https://github.com/zuramai/mazer
+git clone https://github.com/bharadwaj-2/mazer.git
+cd mazer
+npm start
 ```
 
-2. Install dependencies
-```sh
-yarn install
-# OR
-npm install
-```
+Open **http://127.0.0.1:8000/**. The start command builds the desk and serves it on your machine. If you have Node without npm, run `node scripts/serve-desk.mjs`. To serve the static dashboard from another host, run `npm run build:desk` and copy the contents of `dist/desk/` to the desired directory. Serve it over HTTP so the browser can load the JavaScript modules and JSON.
 
-3. Run it locally
-```sh
-npm run dev
-```
+## Try one booking
 
-4. Open `http://localhost:5173` in your browser
+1. Open **New booking**. Select **Dry cleaning**, enter three garments, a customer name and a pickup date. The quote is **₹540**.
+2. Create the booking. It opens the register, where you can find the new ticket by number or customer name.
+3. Open the ticket and choose **Start care**, then reopen it and choose **Mark ready**. It now appears in the pickup list.
+4. Use **Mark collected** on the pickup ticket. It leaves the pickup list and stays in the register as **Collected**. Reload the page to confirm the change persists.
 
-### Building with Docker
+## How Mazer was adapted
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
+| Upstream component | Change in this fork |
+| --- | --- |
+| Sidebar and main content layout | The assessment entry point adapts Mazer’s `#app`, `#sidebar`, `.sidebar-wrapper`, menu and `#main` layout. Four purpose-specific views replace the template navigation. A Bootstrap offcanvas drawer provides mobile navigation. |
+| Profile statistics and example chart | Bootstrap grid cards now calculate the desk’s intake, in-care orders, ready orders and booked value. The seven-day chart supports two periods and exposes daily counts to screen readers. |
+| Generic tables and forms | A searchable, status-filtered register and an earliest-pickup-first queue share the same booking tickets. Bootstrap modals handle intake and status changes. On phones the table prioritizes ticket, customer and status. All fields remain available in the ticket. |
+| Visual theme | A burgundy-and-cream palette, a woven mark and serif display type distinguish the counter. The page uses Mazer’s compiled Bootstrap 5.3.3 CSS, Bootstrap Icons, and Bootstrap’s JavaScript for dialogs and the navigation drawer. |
 
-```html
-<!DOCTYPE html>
-<html lang="en">
+The domain draws on KeshavSoft’s garment booking and laundry-management projects. Its npm packages also show an emphasis on reusable UI and CRUD scaffolding. The booking data, branding and interface in this fork are original sample material. [LaundryPOS](https://github.com/keshavsoft/LaundryPOS) · [LaundryRun](https://github.com/keshavsoft/LaundryRun) · [npm packages](https://www.npmjs.com/~keshavsoft)
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
+## Data and logic
 
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
+- **Source.** `src/assets/desk/data.json` holds 77 fictional bookings, the counter, three service rates and a fixed desk date of 11 December 2026. The fixed date makes the charts reproducible whenever a reviewer opens the project.
+- **Loading.** `app.js` fetches the JSON once per load. `model.js` validates identifiers, dates, quantities, statuses and service references before the UI renders. A failed feed offers a retry. Empty queues and unmatched searches have explicit empty states.
+- **Totals.** New bookings and booked value use the desk date. Booked value sums garment count × service rate. In-care and ready counts include all outstanding tickets in those states. The chart groups intake by calendar day, including zero-volume days.
+- **Persistence.** New and updated tickets are stored in this browser’s `localStorage`, scoped to the counter and sample date. Other tabs at the same origin receive updates. If storage is unavailable, a notice identifies session-only changes. To see the original fixture again, use a fresh browser profile or clear this demo’s site data.
+- **Files.** `src/index.html` is the page shell. `src/assets/desk/desk.css` holds the theme and responsive rules. `model.js` contains the data rules, while `app.js` handles navigation, rendering, forms and storage. The original Mazer demo pages and Vite tooling are also included.
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
+## Verification
 
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
+Run `npm run test:desk` for the five model tests. They cover the initial dashboard totals, zero-volume days, filtering, invalid data, date boundaries, sorting and lifecycle transitions. On a fresh load the overview shows **7** new bookings, **7** in care, **12** ready for pickup and **₹1,835** in booked value. The last seven days contain **47** bookings.
 
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+The assessment was also exercised in Chromium at desktop and phone widths. Checks covered mobile navigation, creating and pricing a ticket, persistence after reload, all three status transitions, search, filtering, pagination and recovery from an invalid JSON response.
 
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
+## Upstream and licenses
 
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
+Based on [Mazer at commit 6ea47ab](https://github.com/zuramai/mazer/tree/6ea47abbd5bd60e28b98164e52ada52776e36aca), by Saugi and contributors. Mazer’s [MIT license](LICENSE) is included. The compiled Mazer stylesheet and icon font come from its [official demo build](https://github.com/zuramai/mazer/tree/82f55fb2510d534d03136d92c9a17711a111267a/demo/assets/compiled). Bootstrap 5.3.3, Bootstrap Icons and Nunito notices are in [the vendor notices directory](src/assets/desk/vendor/).
 
-</html>
-```
-
-#### CDN Prefix
-
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
-
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
-
-## Community Mazer-based open sources
-
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
-
-## Contributing
-
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
