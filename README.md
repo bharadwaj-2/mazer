@@ -1,54 +1,64 @@
-# Selvedge · Garment booking desk
+# Clinic queue · Appointment registration and notification
 
-A customized Mazer dashboard for a fictional laundry counter in Raichur, Karnataka. Staff can receive garments, see what is in care, and confirm collection from one booking ticket.
+A two-screen appointment desk for a clinic in Raichur, Karnataka. A doctor registers patients and calls a numbered appointment. Waiting-room screens immediately show the called number, patient name and status. All examples and screenshots use fictional patients.
 
-![Selvedge overview with daily intake, booked value, a seven-day chart and the pickup queue](docs/overview.webp)
+## Run locally
 
-## Run the desk
-
-Use Node.js 18 or newer with npm. The assessment includes its runtime assets, so it can run offline after cloning. From a terminal:
+Install Node.js 22.12 or newer, npm and Git. Run these commands in a terminal.
 
 ```sh
-git clone https://github.com/bharadwaj-2/mazer.git
-cd mazer
+git clone --single-branch --branch clinic-appointments https://github.com/bharadwaj-2/mazer.git clinic-appointments
+cd clinic-appointments
+npm ci
 npm start
 ```
 
-Open **http://127.0.0.1:8000/**. The start command builds the desk and serves it on your machine. If you have Node without npm, run `node scripts/serve-desk.mjs`. To serve the static dashboard from another host, run `npm run build:desk` and copy the contents of `dist/desk/` to the desired directory. Serve it over HTTP so the browser can load the JavaScript modules and JSON.
+Open the [doctor desk](http://127.0.0.1:3000/) and the [waiting-room display](http://127.0.0.1:3000/display) in separate tabs or browser windows. The doctor's **Open waiting-room display** link also opens the second screen. The first run creates an empty queue automatically. Press Ctrl+C in the terminal to stop the server.
 
-## Try one booking
+## Walk through an appointment
 
-1. Open **New booking**. Select **Dry cleaning**, enter three garments, a customer name and a pickup date. The quote is **₹540**.
-2. Create the booking. It opens the register, where you can find the new ticket by number or customer name.
-3. Open the ticket and choose **Start care**, then reopen it and choose **Mark ready**. It now appears in the pickup list.
-4. Use **Mark collected** on the pickup ticket. It leaves the pickup list and stays in the register as **Collected**. Reload the page to confirm the change persists.
+1. On the doctor desk, enter **Mira Rao** and **0000000000**. Choose **Register appointment**. On an empty queue, the first row shows **A-001** and **Waiting**.
+2. Register a second fictional patient. While a patient is waiting, use the row actions to edit a typo or remove a registration. Deleting a row leaves its number retired.
+3. On the waiting-room display, choose **Enable chime** if you want an audible notification. Open a second display to demonstrate the same call arriving in both windows.
+4. Back at the desk, choose **Call** on Mira’s row. The doctor sees her in consultation. The display shows **Now calling**, **A-001** and **Mira Rao**. Upcoming patients appear by number.
+5. Refresh the display while Mira is called. It restores the current appointment without replaying the chime. Choose **Mark completed** at the desk. The board shows the completed appointment until the next call, and the doctor can call the next waiting patient.
 
-## How Mazer was adapted
+## Screenshots
 
-| Upstream component | Change in this fork |
+The screenshots capture the same queue at the same moment. Dev Kumar has been called and two appointments are waiting.
+
+### Doctor desk
+
+![Doctor desk showing the registration form, Dev Kumar in consultation and the appointment list](screenshots/doctor.jpg)
+
+### Waiting-room display
+
+![Waiting room calling Dev Kumar, appointment A-002, with A-003 and A-004 up next](screenshots/display.jpg)
+
+## Architecture and library choices
+
+| Part | Responsibility |
 | --- | --- |
-| Sidebar and main content layout | The assessment entry point adapts Mazer’s `#app`, `#sidebar`, `.sidebar-wrapper`, menu and `#main` layout. Four purpose-specific views replace the template navigation. A Bootstrap offcanvas drawer provides mobile navigation. |
-| Profile statistics and example chart | Bootstrap grid cards now calculate the desk’s intake, in-care orders, ready orders and booked value. The seven-day chart supports two periods and exposes daily counts to screen readers. |
-| Generic tables and forms | A searchable, status-filtered register and an earliest-pickup-first queue share the same booking tickets. Bootstrap modals handle intake and status changes. On phones the table prioritizes ticket, customer and status. All fields remain available in the ticket. |
-| Visual theme | A burgundy-and-cream palette, a woven mark and serif display type distinguish the counter. The page uses Mazer’s compiled Bootstrap 5.3.3 CSS, Bootstrap Icons, and Bootstrap’s JavaScript for dialogs and the navigation drawer. |
+| `server.js` | Serves the two HTML pages, handles HTTP requests and pushes a fresh display snapshot after a successful mutation. Uses Node's built-in HTTP server. |
+| `queue.js` | Validates registration data, assigns numbers, enforces status transitions and calls KeshavSoft's table API. Produces a display snapshot that excludes mobile numbers. |
+| `schemas/appointments.json` | Defines the fields used by the KeshavSoft appointments table. |
+| `public/` | HTML, CSS and browser JavaScript for the doctor desk and waiting room. The desk uses Fetch for mutations. Displays subscribe with EventSource. Web Audio generates the optional chime. |
+| `data/` | Local runtime storage. `appointments.json` holds patient records and `sequence.json` remembers the last reserved number. Runtime data is excluded from Git. |
 
-The domain draws on KeshavSoft’s garment booking and laundry-management projects. Its npm packages also show an emphasis on reusable UI and CRUD scaffolding. The booking data, branding and interface in this fork are original sample material. [LaundryPOS](https://github.com/keshavsoft/LaundryPOS) · [LaundryRun](https://github.com/keshavsoft/LaundryRun) · [npm packages](https://www.npmjs.com/~keshavsoft)
+**KeshavSoft integration.** The only application dependency is `@keshavsoft/kschema@1.18.1`. Its schema-aware JSON table API handles all four CRUD operations. The app calls `kschema.loadConfig({ DataPath, SchemaPath })`, selects `kschema.table("appointments")`, reads with `query.findAll()` and writes with `mutate.insertWithChecks()`, `mutate.updateWithChecks()` and `mutate.deleteWithChecks()`. See the [KeshavSoft repository](https://github.com/keshavsoft/kschema), the [implementation inspected](https://github.com/keshavsoft/kschema/tree/434a19cd2dd0831b1021b514a6b9c53757433b45/src/v18) and the [published npm package](https://www.npmjs.com/package/@keshavsoft/kschema).
 
-## Data and logic
+**Calling rules.** A new appointment starts in **Waiting**. Only one appointment may be **Called** at a time, and only that appointment may become **Completed**. The server checks those rules on every request, including requests from multiple doctor tabs. Each write runs synchronously in one Node process. The library mutates a staged JSON copy and the app renames it into place only after success. Number reservation happens first, so an interrupted registration can leave a gap.
 
-- **Source.** `src/assets/desk/data.json` holds 77 fictional bookings, the counter, three service rates and a fixed desk date of 11 December 2026. The fixed date makes the charts reproducible whenever a reviewer opens the project.
-- **Loading.** `app.js` fetches the JSON once per load. `model.js` validates identifiers, dates, quantities, statuses and service references before the UI renders. A failed feed offers a retry. Empty queues and unmatched searches have explicit empty states.
-- **Totals.** New bookings and booked value use the desk date. Booked value sums garment count × service rate. In-care and ready counts include all outstanding tickets in those states. The chart groups intake by calendar day, including zero-volume days.
-- **Persistence.** New and updated tickets are stored in this browser’s `localStorage`, scoped to the counter and sample date. Other tabs at the same origin receive updates. If storage is unavailable, a notice identifies session-only changes. To see the original fixture again, use a fresh browser profile or clear this demo’s site data.
-- **Files.** `src/index.html` is the page shell. `src/assets/desk/desk.css` holds the theme and responsive rules. `model.js` contains the data rules, while `app.js` handles navigation, rendering, forms and storage. The original Mazer demo pages and Vite tooling are also included.
+**Display updates.** Calling is an ordinary HTTP request from the doctor. Notifications flow from the server to the displays, so Server-Sent Events fit the one-way update without an extra dependency. Each new or reconnected display receives a snapshot from disk. Subsequent live calls can trigger the chime. Each window controls its own audio.
 
-## Verification
+## Verify and debug
 
-Run `npm run test:desk` for the five model tests. They cover the initial dashboard totals, zero-volume days, filtering, invalid data, date boundaries, sorting and lifecycle transitions. On a fresh load the overview shows **7** new bookings, **7** in care, **12** ready for pickup and **₹1,835** in booked value. The last seven days contain **47** bookings.
+Run `npm test`. The integration test starts a real HTTP server with temporary JSON storage. It exercises invalid input, concurrent registrations, edit and delete, number reuse prevention, status conflicts, a live event without mobile numbers, and recovery after restarting the server.
 
-The assessment was also exercised in Chromium at desktop and phone widths. Checks covered mobile navigation, creating and pricing a ticket, persistence after reload, all three status transitions, search, filtering, pagination and recovery from an invalid JSON response.
+| Symptom | Where to look |
+| --- | --- |
+| Calling returns HTTP 409 | Check the active consultation. Complete it before calling another waiting patient. |
+| The board appears stale | Inspect `GET /api/display` for the latest snapshot. In the browser Network tab, `/api/events` should remain open to receive updates. |
+| A call is visible but silent | Choose **Enable chime** on that specific display, then call a new appointment. Reloading a display restores the queue silently. |
 
-## Upstream and licenses
-
-Based on [Mazer at commit 6ea47ab](https://github.com/zuramai/mazer/tree/6ea47abbd5bd60e28b98164e52ada52776e36aca), by Saugi and contributors. Mazer’s [MIT license](LICENSE) is included. The compiled Mazer stylesheet and icon font come from its [official demo build](https://github.com/zuramai/mazer/tree/82f55fb2510d534d03136d92c9a17711a111267a/demo/assets/compiled). Bootstrap 5.3.3, Bootstrap Icons and Nunito notices are in [the vendor notices directory](src/assets/desk/vendor/).
-
+The server listens on the local computer and has no staff authentication. Use fictional records for the assessment. Run one server process per data directory. Optional environment variables are `PORT` (default `3000`) and `DATA_DIR` (default `./data` beside the server).

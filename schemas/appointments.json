@@ -1,0 +1,27 @@
+{
+  "tableName": "appointments",
+  "columns": [
+    {
+      "field": "pk",
+      "primary": true,
+      "type": "number"
+    },
+    {
+      "field": "name",
+      "isConsider": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "field": "mobile",
+      "isConsider": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "field": "status",
+      "isConsider": true,
+      "enum": ["Waiting", "Called", "Completed"]
+    }
+  ]
+}

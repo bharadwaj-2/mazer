@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Waiting room · Clinic queue</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/display.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <span class="cross" aria-hidden="true">+</span
+        ><strong>Clinic queue</strong
+        ><span class="location">Raichur, Karnataka</span>
+      </div>
+      <button id="sound" class="quiet" aria-pressed="false">
+        Enable chime
+      </button>
+    </header>
+    <main class="board">
+      <div class="titlebar">
+        <div>
+          <p class="eyebrow">Patient information</p>
+          <h1>Waiting room</h1>
+        </div>
+        <span class="connection" id="connection" role="status"
+          >Connecting…</span
+        >
+      </div>
+      <div class="board-grid">
+        <section class="current hero" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="label">Appointment status</p>
+          <div id="number" class="display-token">—</div>
+          <h2 id="patient-name">Waiting for the first call</h2>
+          <p id="instruction">Your appointment number will appear here.</p>
+        </section>
+        <section class="card waiting">
+          <p class="eyebrow">Queue</p>
+          <h2>Up next</h2>
+          <p id="waiting-count"></p>
+          <ol id="next"></ol>
+        </section>
+      </div>
+      <p id="audio-info" class="foot" role="status">
+        Enable the chime on this screen for an audible call.
+      </p>
+    </main>
+  </body>
+</html>

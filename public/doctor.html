@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Doctor desk · Clinic queue</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/doctor.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <span class="cross" aria-hidden="true">+</span
+        ><strong>Clinic queue</strong
+        ><span class="location">Raichur, Karnataka</span>
+      </div>
+      <a class="screen-link" href="/display" target="_blank" rel="noopener"
+        >Open waiting-room display ↗</a
+      >
+    </header>
+    <main>
+      <div class="titlebar">
+        <div>
+          <p class="eyebrow">Registration & consultation</p>
+          <h1>Doctor desk</h1>
+        </div>
+        <span id="connection" class="connection" role="status"
+          >Connecting…</span
+        >
+      </div>
+      <div class="desk-grid">
+        <section class="card">
+          <h2 id="form-title">Register a patient</h2>
+          <form id="patient">
+            <label
+              >Patient name<input
+                id="name"
+                name="name"
+                required
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Full name" /></label
+            ><label
+              >Mobile number<input
+                id="mobile"
+                name="mobile"
+                required
+                type="tel"
+                maxlength="24"
+                autocomplete="off"
+                placeholder="10–15 digits" /></label
+            ><button id="submit" class="primary">Register appointment</button
+            ><button type="button" id="cancel" hidden>Cancel editing</button>
+          </form>
+          <p id="message" role="status"></p>
+        </section>
+        <section class="current" aria-labelledby="current-title">
+          <p class="eyebrow" id="current-title">In consultation</p>
+          <div id="active" class="big-token">—</div>
+          <h2 id="active-name">No active call</h2>
+          <button id="finish" class="light" hidden>Mark completed</button>
+        </section>
+      </div>
+      <section class="card register">
+        <div class="section-top">
+          <h2>Appointment register</h2>
+          <label class="filter"
+            >Show
+            <select id="filter">
+              <option>All</option>
+              <option>Waiting</option>
+              <option>Called</option>
+              <option>Completed</option>
+            </select></label
+          >
+        </div>
+        <div id="counts" class="counts"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Appointment</th>
+                <th>Patient</th>
+                <th>Mobile</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
